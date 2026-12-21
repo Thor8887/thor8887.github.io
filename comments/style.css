@@ -73,5 +73,8 @@ dialog p{line-height:1.65}
 #talk .row button{max-width:100%}
 #talk .field input{height:auto}
 #talk .bar span{margin-left:auto}
+#talk[data-review]>.bar span{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+#talk[data-review]>.bar span button{margin:0;padding:4px 0}
+#talk[data-review]>.bar span button+button{border-left:1px solid #ffffff59;padding-left:12px}
 #talk .words{max-width:100%}
 @media(max-width:480px){#talk .bar{font-size:11px;padding:8px 10px}#talk .tools{gap:9px}#talk .paper{padding-left:12px;padding-right:12px}}
