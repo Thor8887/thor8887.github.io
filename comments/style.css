@@ -1,0 +1,77 @@
+:root{--ink:#23513d;--sage:#edf2e8;--rule:#d7dace;--sub:#576d61;--sheet:#fffef8}
+html{scroll-padding-top:55px}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #b69646;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.row,.who,.actions,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#talk{margin-top:-6px}
+#talk>.bar{min-height:35px}
+#talk>.bar button{color:#fff7d5;margin-left:auto;font-weight:normal;padding:2px 0}
+.paper{background:var(--sheet);border:1px solid var(--rule);border-top:0;padding:0 max(5%,(100% - 690px)/2)}
+.msg{padding:21px 0 17px;border-bottom:1px dotted #b4c6b8;overflow-wrap:anywhere;scroll-margin-top:12px}
+.msg:last-child{border-bottom:0}
+.msg:target,.msg.flash{background:#f3f5e9;box-shadow:0 0 0 7px #f3f5e9}
+.who{font:12px/1.5 Verdana,Arial,sans-serif;color:var(--sub);gap:10px}
+.who b{color:#23513d;font-size:14px}
+.who b a{text-decoration:underline;text-underline-offset:3px}
+.who i{background:#e5eee2;border:1px solid #c4d6c3;font:11px Verdana,sans-serif;color:#22523c;padding:2px 5px}
+.who .no{margin-left:auto;color:#6b796e;font-size:11px;padding-right:0}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 6px;font:17px/1.57 Georgia,serif;color:#28352d}
+.words:lang(ja){font:18px/1.85 "Yu Mincho","Hiragino Mincho ProN",serif}
+.large .words{font-size:21px}
+.large .words:lang(ja){font-size:23px}
+.actions,.tools,.hint,.quiet,.field,.note{font:12px/1.6 Verdana,Arial,sans-serif;color:var(--sub)}
+.actions{gap:16px}
+.actions button,.tools button{padding:4px 0}
+.actions button+button:before{content:"";border-left:1px solid #c7d4ca;margin-right:16px}
+.parent{margin:8px 0 0;background:#f1f4ec;border-left:2px solid #b3c9b8;padding:5px 9px;color:#486653;text-align:left;max-width:100%;font-size:12px;line-height:1.55;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{padding:12px 0;border-bottom:1px dotted #b4c6b8;color:#285b40}
+.note:empty{display:none}
+#compose{border-top:1px solid var(--rule);background:#f1f4eb;padding-top:20px;padding-bottom:22px}
+h2{font:normal 22px/1.4 Georgia,serif;color:var(--ink);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+.field{display:block;color:#264c39;margin-top:12px}
+.field input,textarea,select{background:#fffef9;border:1px solid #b8c8b9;color:#23372c;padding:8px 9px;border-radius:2px;font:15px/1.5 Verdana,sans-serif;width:100%;height:auto;margin:4px 0 0;min-width:0}
+textarea{min-height:116px;resize:vertical;font:17px/1.6 Georgia,"Yu Mincho",serif}
+select{font-size:12px;width:auto;margin:0;padding:4px}
+.right{margin-left:auto}
+.row{gap:8px}
+.cta,.minor{font:12px/1.6 Verdana,sans-serif;padding:7px 13px;border-radius:3px;border:1px solid #aebead;background:#fffef8;color:var(--ink)}
+.cta{background:linear-gradient(#40745c,#23533e);border-color:#23533e;color:white}
+.warn{color:#923b2c}
+.tools{padding:12px 0;gap:16px;border-bottom:1px solid var(--rule)}
+.tools [aria-pressed=true]{font-weight:bold;border-bottom:2px solid #bdac68}
+#review{padding-bottom:18px}
+#review .msg{padding-top:14px}
+#review .row{margin-top:8px}
+#review a{overflow-wrap:anywhere}
+dialog{background:var(--sheet);border:1px solid #768f80;padding:22px;width:min(560px,94vw);max-height:85vh;color:#29332e;box-shadow:0 12px 32px #0005}
+dialog::backdrop{background:#091c17a8}
+dialog .msg{margin-bottom:15px}
+dialog p{line-height:1.65}
+#empty{padding:32px 0;text-align:center}
+@media(max-width:700px){.paper{padding-left:15px;padding-right:15px}#talk{margin-top:0}.grid{grid-template-columns:1fr;gap:0}.who{gap:6px}.who time{font-size:11px}.actions{gap:10px}.actions button+button:before{margin-right:10px}.actions button{padding:7px 0}.tools{gap:12px}.field input{font-size:16px}.path{font-size:10px}#compose .row{flex-wrap:wrap}#compose .right{margin-left:0}footer{padding:12px}}
+@media(max-width:520px){.who .no{padding:3px 0}.who time{order:3;flex-basis:100%}.words:lang(ja){font-size:17px}#compose .row .quiet{width:100%}}
+#talk input{cursor:text}#talk button,#modal button{cursor:pointer}
+#talk .who b{overflow-wrap:anywhere;min-width:0}
+#talk .parent{max-width:100%;overflow-wrap:anywhere}
+#talk .tools{flex-wrap:wrap}
+#talk .guard{margin-top:8px;max-width:100%}
+#talk .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#talk .paper.login{padding-top:18px}
+#talk .login input{max-width:430px}
+#talk .login form{margin:0 0 15px}
+#talk .who b,#modal .who b{unicode-bidi:isolate}
+#talk input:focus{outline-offset:1px}
+#talk .actions:empty{display:none}
+#talk .tools button:disabled{opacity:.55}
+#talk .bar{flex-wrap:wrap;gap:4px}
+#talk .note{overflow-wrap:anywhere}
+#talk .paper .warn{color:#923b2c}
+#talk .cta[disabled]{cursor:wait}
+#talk .row{flex-wrap:wrap}
+#talk .row button{max-width:100%}
+#talk .field input{height:auto}
+#talk .bar span{margin-left:auto}
+#talk .words{max-width:100%}
+@media(max-width:480px){#talk .bar{font-size:11px;padding:8px 10px}#talk .tools{gap:9px}#talk .paper{padding-left:12px;padding-right:12px}}

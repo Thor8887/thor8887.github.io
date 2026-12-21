@@ -61,7 +61,7 @@ details{margin:8px 0;font-size:12px}summary{cursor:pointer;color:var(--ink)}
 </style></head>
 <body><main>
 <header><div class="brand">Akanomad<small lang="ja">アカノマド</small></div><div class="end" id="mode">Journal de composition　·　Édition locale</div></header>
-<div class="row"><label for="entries">Billet</label><select id="entries"></select><button id="new">＋ Nouveau</button><button class="end" id="history">Historique</button><button id="import">Importer</button><input id="file" type="file" accept=".json" hidden><button id="export">Exporter</button></div>
+<div class="row"><label for="entries">Billet</label><select id="entries"></select><button id="new">＋ Nouveau</button><button class="end" id="moderate" type="button">Commentaires</button><button id="history">Historique</button><button id="import">Importer</button><input id="file" type="file" accept=".json" hidden><button id="export">Exporter</button></div>
 <section>
 <div class="green"><b id="num">Billet 001</b><div class="tabs end" aria-label="Langues"><button lang="fr">FR</button><button lang="en">EN</button><button lang="ja">日本語</button></div></div>
 <div class="tools">
@@ -90,9 +90,11 @@ function dateText(date,l){
  if(l==='ja')return y+'年'+Number(m)+'月'+Number(d)+'日';
  return Number(d)+' '+new Intl.DateTimeFormat(l,{month:'long',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))+' '+y
 }
-function page(entry,l){
+function page(entry,l,withComments=true){
  let v=entry[l], values={ID:entry.id,DATE:dateText(entry.date,l),ISO:esc(entry.date),TITLE:esc(v.title),BODY:v.body};
- return templates[l][0].replace(/@(ID|TITLE|ISO|DATE|BODY)@/g,(_,k)=>values[k])
+ let basePage=templates[l][0];
+ if(withComments)basePage=basePage.replace('</head>','<link rel="stylesheet" href="/comments/style.css"></head>').replace('<footer>','<section id="talk" data-entry="@ID@" hidden></section><dialog id="modal"></dialog><script src="/comments/app.js" defer><\/script><footer>');
+ return basePage.replace(/@(ID|TITLE|ISO|DATE|BODY)@/g,(_,k)=>values[k])
 }
 function render(entries){
  let files={};
@@ -337,7 +339,7 @@ function editLink(){
 }
 function previewPage(){
  const l=el('readLang').value, e=entry();
- let html=page(e,l).replace('<body>','<body><style>body{margin:0}</style>').replace(/<script>[\s\S]*?<\/script>/,'');
+ let html=page(e,l,false).replace('<body>','<body><style>body{margin:0}</style>').replace(/<script>[\s\S]*?<\/script>/,'');
  html=html.replace('</body>',`<script>document.addEventListener('click',e=>{
  const a=e.target.closest('a');if(a&&!a.closest('article p'))e.preventDefault();
  const b=e.target.closest('button');if(b?.hasAttribute('data-zoom'))document.querySelector('article').classList.toggle('large');
@@ -411,6 +413,7 @@ async function start(){
   b.onclick=()=>{body.focus();document.execCommand(b.dataset.edit,false);edited()}
  }
  el('link').onclick=editLink;
+ el('moderate').onclick=()=>window.open('/admin/moderation/?id='+encodeURIComponent(id),'_blank','noopener,noreferrer');
  el('history').onclick=historyView;el('new').onclick=newEntry;
  el('save').onclick=()=>checkpoint();el('export').onclick=download;
  el('import').onclick=()=>el('file').click();el('file').onchange=importFile;
