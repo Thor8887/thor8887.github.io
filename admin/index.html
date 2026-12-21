@@ -104,7 +104,10 @@ function render(entries){
   files[l+'/journal/index.html']=templates[l][2].replace('@LIST@',()=>list.join(''));
   for(let e of entries)files[l+'/journal/'+e.id+'/index.html']=page(e,l)
  }
- for(const path of Object.keys(files))files[path]=files[path].replace('</head>',"<script>if(Math.random()<0.5)document.documentElement.classList.add('foliage')<\/script><style>html{--garden:url('/bridge.webp')}html.foliage{--garden:url('/foliage.webp')}main>header{background:linear-gradient(90deg,#102f26f5,#123327cc 24%,#143b2b45 52%,#143b2b15),var(--garden) center/cover #164635}@media(max-width:600px){main>header{background-image:linear-gradient(90deg,#102f26f5,#123327b0 47%,transparent),var(--garden)}}</style></head>");
+ for(const path of Object.keys(files)){
+  const banner=path.includes('/journal/')?"<style>html{--garden:url('/foliage.webp')}main>header{background:linear-gradient(90deg,#102f26f5,#123327cc 24%,#143b2b45 52%,#143b2b15),var(--garden) center/cover #164635}@media(max-width:600px){main>header{background-image:linear-gradient(90deg,#102f26f5,#123327b0 47%,transparent),var(--garden)}}</style>":"<style>html{--garden:url('/bridge.webp')}main>header{background:linear-gradient(90deg,#102f26f5,#123327cc 24%,#143b2b45 52%,#143b2b15),var(--garden) center/cover #164635}@media(max-width:600px){main>header{background-image:linear-gradient(90deg,#102f26f5,#123327b0 47%,transparent),var(--garden)}}</style>";
+  files[path]=files[path].replace('</head>',banner+'</head>');
+ }
  return files
 }
 function changeSet(entries,entry){
