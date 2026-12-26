@@ -83,7 +83,10 @@ async function run(fn){
    if(admin){
      if(!rows.length&&!by('review')||['locked','unauthorized'].includes(err.message)){
        login(({unauthorized:'Clé de modération incorrecte.',missing:'Le fil de ce billet n’a pas encore été créé.',locked:'Modération désactivée.'})[err.message]||errorText(err));
-     }else{notice=errorText(err);review()}
+     }else{
+       notice=err.message==='replies'?'Ce message a des réponses. Sa suppression est bloquée.':errorText(err);
+       review();
+     }
    }else if(by('error')){by('error').textContent=errorText(err)}
    else if(err.message!=='missing'){
     talk.hidden=false;talk.innerHTML='<div class="paper note">'+t('retry')+' '+act('reload',t('again'))+'</div>';
@@ -221,6 +224,7 @@ function review(){
  by('talk').innerHTML='<div class="bar">Modération · '+entry+'<span>'+act('reload','Actualiser')+act('logout','Déconnexion')+'</span></div><div class="paper" id="review"><div class="tools">'+Object.entries(tabs).map(([k,label])=>act('tab',label+' ('+count(k)+')',k,'',pressed(k===tab))).join('')+act('toggle',closed?'Ouvrir les commentaires':'Fermer les commentaires','','right')+'</div><div class="note" role="status">'+esc(notice)+'</div>'+
  (items.map(c=>{
  let controls=tab==='pending'?act('allow','Approuver',c.n,'cta')+act('deny','Refuser',c.n,'minor')+act('spam','Indésirable',c.n,'warn'):tab==='visible'?act('author','Répondre en tant qu’auteur',c.n,'minor')+act('hold','Masquer',c.n,'warn'):act('hold','Remettre en attente',c.n,'minor');
+ if(tab==='rejected')controls+=act('delete','Supprimer définitivement',c.n,'minor warn');
  if(tab==='visible'&&closed)controls=act('hold','Masquer',c.n,'warn');
  return '<div>'+msg(c,'admin')+'<div class="row">'+controls+'</div></div>'
  }).join('')||'<div id="empty">Aucun message dans cette rubrique.</div>')+'</div>'+(adminDraft.parent&&!closed?'<div id="compose" class="paper"></div>':'');
@@ -255,6 +259,19 @@ document.addEventListener('click',ev=>{
  case 'close':popup.close();break;
  case 'tab':tab=b.dataset.n;notice='';review();by('talk').scrollIntoView();break;
 
+ case 'delete':{
+   if(!admin||tab!=='rejected'||c?.state!=='rejected')return;
+   if(!window.confirm('Supprimer définitivement le message n° '+n+' de « '+c.who+' » ?\nCette action est irréversible.'))return;
+   run(async()=>{
+     try{await call('delete',{n})}
+     catch(err){
+       if(err.message!=='missing')throw err;
+       notice='La suppression définitive est indisponible sur le serveur. Le message est conservé.';
+       review();return;
+     }
+     notice='Message supprimé définitivement.';
+     await loadRows();
+   });break}
  case 'toggle':{
    const next=!closed;
    if(!window.confirm(next?'Fermer les commentaires de ce billet ? Les messages publiés resteront visibles.':'Ouvrir les commentaires de ce billet dans les trois langues ?'))return;
